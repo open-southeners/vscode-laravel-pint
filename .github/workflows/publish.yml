@@ -12,10 +12,10 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2.1.3
+        uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version: latest
 
@@ -27,13 +27,13 @@ jobs:
 
       - name: Get release info
         id: query-release-info
-        uses: release-flow/keep-a-changelog-action@v3.0.0
+        uses: release-flow/keep-a-changelog-action@v3.2.0
         with:
           command: query
           version: latest
 
       - name: Publish to Github releases
-        uses: softprops/action-gh-release@v2.5.0
+        uses: softprops/action-gh-release@v3.0.5
         with:
           body: ${{ steps.query-release-info.outputs.release-notes }}
           prerelease: false
@@ -45,6 +45,6 @@ jobs:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
       - name: Publish extension to Open VSX
-        run: bun x ovsx publish *.vsix
+        run: bun x ovsx publish ./*.vsix
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
