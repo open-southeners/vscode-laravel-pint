@@ -9,10 +9,16 @@ jobs:
   build:
     permissions:
       contents: write
+      id-token: write
 
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2.2.0
@@ -20,7 +26,7 @@ jobs:
           bun-version: latest
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --linker hoisted
 
       - name: Package extension to VSIX
         run: bun x @vscode/vsce package --no-yarn
@@ -40,11 +46,7 @@ jobs:
           files: '*.vsix'
 
       - name: Publish extension to Visual Studio Marketplace
-        run: bun x @vscode/vsce publish --no-yarn
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: bun x @vscode/vsce publish --packagePath ./*.vsix --oidc
 
       - name: Publish extension to Open VSX
-        run: bun x ovsx publish ./*.vsix
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: bun x ovsx publish ./*.vsix --trusted-publishing

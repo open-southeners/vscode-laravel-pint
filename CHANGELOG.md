@@ -6,6 +6,13 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-21
+
+### Changed
+
+- Added a link to Tusk PHP in the extension README.
+- Use trusted publishing for marketplace releases.
+
 ## [2.5.0] - 2026-10-17
 
 ### Added

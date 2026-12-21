@@ -8,6 +8,11 @@
 
 Integrates Laravel Pint into your VSCode projects for automatic code formatting.
 
+
+## Tusk PHP
+
+Looking for PHP language support? Try [Tusk PHP](https://marketplace.visualstudio.com/items?itemName=open-southeners.tusk-php) for code completion, navigation, diagnostics, and more. <a href="vscode:extension/open-southeners.tusk-php">Open Tusk PHP in VS Code</a>.
+
 ## Getting started
 
 1. Install the extension (it will automatically enable only for PHP files when the extension is enabled) 
